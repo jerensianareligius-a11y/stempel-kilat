@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jenis Stempel — StempelKilat</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script>tailwind.config={theme:{extend:{colors:{navy:{800:'#0A2463',900:'#071845'},royal:{600:'#1E40AF'},accent:{400:'#FFB020',500:'#F59E0B',600:'#EA8600'}},fontFamily:{sans:['"Plus Jakarta Sans"','system-ui']},boxShadow:{soft:'0 10px 30px rgba(10,36,99,.10)',card:'0 8px 24px rgba(10,36,99,.08)'}}}}</script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>body{font-family:'Plus Jakarta Sans',system-ui}</style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+<header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-100">
+<nav class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+<a href="index.html" class="flex items-center gap-2.5"><span class="w-10 h-10 rounded-xl bg-navy-900 grid place-items-center text-white text-xl"><i class="fa-solid fa-stamp"></i></span><span class="font-extrabold text-navy-900 text-lg">Stempel<span class="text-amber-500">Kilat</span></span></a>
+<ul class="hidden lg:flex gap-7 font-semibold text-[15px] text-navy-900" style="color:#071845">
+<li><a href="index.html">Beranda</a></li><li><a href="katalog.html" class="text-blue-700 underline">Jenis Stempel</a></li><li><a href="cara-pesan.html">Cara Pesan</a></li><li><a href="galeri.html">Galeri</a></li><li><a href="kontak.html">Kontak</a></li>
+</ul>
+<div class="flex gap-2"><a href="pesan.html" class="hidden sm:inline-flex bg-amber-500 font-extrabold px-5 py-2.5 rounded-full" style="color:#071845"><i class="fa-solid fa-cart-shopping mr-2"></i>Pesan Sekarang</a><button id="btnMenu" class="lg:hidden w-11 h-11 border rounded-xl"><i class="fa-solid fa-bars"></i></button></div>
+</nav><div id="mobileMenu" class="hidden lg:hidden px-4 py-3 grid gap-1 font-semibold"><a href="index.html" class="px-3 py-2 hover:bg-slate-100 rounded-lg">Beranda</a><a href="katalog.html" class="px-3 py-2 hover:bg-slate-100 rounded-lg">Jenis Stempel</a><a href="cara-pesan.html" class="px-3 py-2 hover:bg-slate-100 rounded-lg">Cara Pesan</a><a href="galeri.html" class="px-3 py-2 hover:bg-slate-100 rounded-lg">Galeri</a><a href="kontak.html" class="px-3 py-2 hover:bg-slate-100 rounded-lg">Kontak</a><a href="pesan.html" class="text-center bg-amber-500 font-extrabold px-5 py-3 rounded-xl">Pesan Sekarang</a></div>
+</header>
+<main class="max-w-7xl mx-auto px-4 py-10">
+<p class="text-sm text-slate-500"><a href="index.html" class="underline">Beranda</a> / Jenis Stempel</p>
+<h1 class="mt-2 text-3xl sm:text-4xl font-extrabold" style="color:#071845">Katalog Jenis Stempel</h1>
+<p class="text-slate-600 mt-1">Klik <b>Pesan</b> untuk langsung mengisi form otomatis di halaman pemesanan.</p>
+<div id="grid" class="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+</main>
+<footer class="text-slate-300 mt-10" style="background:#071845"><p class="max-w-7xl mx-auto px-4 py-5 text-xs flex justify-between"><span>© <span id="y"></span> StempelKilat</span><a href="index.html" class="underline">← Kembali ke Beranda</a></p></footer>
+<a id="floatWA" href="#" target="_blank" class="fixed bottom-5 right-5 w-14 h-14 rounded-full bg-[#25D366] text-white grid place-items-center text-3xl"><i class="fa-brands fa-whatsapp"></i></a>
+<script>
+const WA_ADMIN="6281234567890";
+const P=[{id:'flash',n:'Stempel Flash / Otomatis',p:65000,d:'Tanpa bantalan, hasil tajam full-color. Untuk logo & nama.',i:'fa-bolt'},{id:'trodat',n:'Stempel Trodat / Shiny',p:95000,d:'Gagang mekanik, tinta merata, favorit kantor & notaris.',i:'fa-stamp'},{id:'kayu',n:'Stempel Kayu / Runaflek',p:25000,d:'Konvensional + bantalan. Ekonomis untuk lunas & arsip.',i:'fa-tree'},{id:'tanggal',n:'Stempel Tanggal / Lunas',p:125000,d:'Tanggal putar + teks custom (LUNAS, ACC, TERIMA).',i:'fa-calendar-check'},{id:'emboss',n:'Stempel Emboss (Timbul)',p:155000,d:'Cap timbul tanpa tinta untuk ijazah & dokumen resmi.',i:'fa-award'},{id:'refill',n:'Isi Ulang Tinta',p:20000,d:'Refill flash 10ml semua warna + video tutorial.',i:'fa-droplet'}];
+const rp=n=>'Rp '+n.toLocaleString('id-ID');
+document.getElementById('grid').innerHTML=P.map(x=>`<article class="bg-white rounded-3xl border p-6 flex flex-col"><span class="w-12 h-12 rounded-2xl grid place-items-center text-xl text-amber-400" style="background:#071845"><i class="fa-solid ${x.i}"></i></span><h3 class="mt-3 font-extrabold text-lg">${x.n}</h3><p class="text-sm text-slate-600 mt-1 flex-1">${x.d}</p><p class="mt-2 font-extrabold text-2xl text-blue-700">${rp(x.p)}</p><p class="text-xs text-slate-400">Harga mulai</p><div class="mt-3 grid grid-cols-2 gap-2"><a href="pesan.html?jenis=${x.id}" class="text-center font-bold text-white px-4 py-3 rounded-xl" style="background:#071845">Pesan</a><button data-ask="${x.n}" class="btn-ask border-2 font-bold px-4 py-3 rounded-xl">Tanya</button></div></article>`).join('');
+document.querySelectorAll('.btn-ask').forEach(b=>b.onclick=()=>window.open('https://wa.me/'+WA_ADMIN+'?text='+encodeURIComponent('Halo StempelKilat! Tanya '+b.dataset.ask+' dong.'),'_blank'));
+document.getElementById('floatWA').href='https://wa.me/'+WA_ADMIN+'?text='+encodeURIComponent('Halo StempelKilat! Mau tanya stempel.');
+document.getElementById('y').textContent=new Date().getFullYear();
+document.getElementById('btnMenu').onclick=()=>document.getElementById('mobileMenu').classList.toggle('hidden');
+</script>
+<script>window.__CF$cv$params={r:'a626ef577e40f92c',t:'MTc5NjAxMTExOQ==',u:'01a22a9ad56377c4afb3333c3658da58',ut:'hDykisY3KRn6Wsh.jxJ6pqdUkgiU_m_VAnY7E2JBhhI-1796011119-1.2.1.1-2RAH9YRuAE893bZI4nKBJd3iMAEVXTTgUrlGCxHwDeAUE5CnpqJIdq0_kiSyZlx09OBb2bkBvQLnw2gsrP4GMgb27uasUuvY0F.k4pw0DZg',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a626ef577e40f92c',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body></html>

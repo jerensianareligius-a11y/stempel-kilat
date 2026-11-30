@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StempelKilat — Cetak Stempel Custom Kilat, Sehari Jadi!</title>
+<meta name="description" content="StempelKilat — Toko stempel online: Stempel Flash, Trodat, Kayu, Tanggal, Emboss. Custom sehari jadi, gratis desain, kirim se-Indonesia." />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        navy: { 800:'#0A2463', 900:'#071845', 700:'#122E7A' },
+        royal: { 500:'#2450C8', 600:'#1E40AF', 700:'#1A3796' },
+        accent: { 400:'#FFB020', 500:'#F59E0B', 600:'#EA8600' }
+      },
+      fontFamily: { sans: ['"Plus Jakarta Sans"','Inter','system-ui','sans-serif'] },
+      boxShadow: { soft:'0 10px 30px rgba(10,36,99,.10)', card:'0 8px 24px rgba(10,36,99,.08)' }
+    }
+  }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  body{font-family:'Plus Jakarta Sans',system-ui,sans-serif}
+  .hero-bg{background:radial-gradient(800px 400px at 85% 20%,rgba(245,158,11,.18),transparent),radial-gradient(700px 400px at 10% 90%,rgba(36,80,200,.18),transparent),linear-gradient(180deg,#071845 0%,#0A2463 60%,#122E7A 100%)}
+  .stamp-preview{transition:all .25s ease}
+  .float-wa{animation:floaty 3s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  .faq-answer{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .faq-item.open .faq-answer{max-height:300px}
+  .faq-item.open .faq-chevron{transform:rotate(180deg)}
+  .faq-chevron{transition:transform .3s}
+  input[type=file]::file-selector-button{cursor:pointer}
+  .tick{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+<!-- ===== TOPBAR ===== -->
+<div class="bg-navy-900 text-white text-xs sm:text-sm">
+  <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between gap-2">
+    <p class="flex items-center gap-2"><i class="fa-solid fa-bolt text-accent-400"></i> <span><strong>Sehari Jadi!</strong> Order sebelum 14.00 WIB, kirim hari yang sama (Jabodetabek).</span></p>
+    <div class="hidden sm:flex items-center gap-4">
+      <span><i class="fa-solid fa-phone mr-1"></i> 0812-3456-7890</span>
+      <span><i class="fa-solid fa-clock mr-1"></i> Senin–Sabtu 08.00–20.00</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NAVBAR ===== -->
+<header id="navbar" class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-100 transition-shadow">
+  <nav class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+    <a href="index.html" class="flex items-center gap-2.5">
+      <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-royal-600 to-navy-800 grid place-items-center text-white text-xl shadow-soft"><i class="fa-solid fa-stamp"></i></span>
+      <span class="leading-tight">
+        <span class="block font-extrabold text-navy-900 text-lg">Stempel<span class="text-accent-500">Kilat</span></span>
+        <span class="block text-[11px] tracking-widest uppercase text-slate-500">Custom • Cepat • Rapi</span>
+      </span>
+    </a>
+    <ul class="hidden lg:flex items-center gap-7 font-semibold text-[15px] text-navy-900">
+      <li><a href="index.html" class="hover:text-royal-600">Beranda</a></li>
+      <li><a href="katalog.html" class="hover:text-royal-600">Jenis Stempel</a></li>
+      <li><a href="cara-pesan.html" class="hover:text-royal-600">Cara Pesan</a></li>
+      <li><a href="galeri.html" class="hover:text-royal-600">Galeri/Portofolio</a></li>
+      <li><a href="kontak.html" class="hover:text-royal-600">Kontak</a></li>
+    </ul>
+    <div class="flex items-center gap-2">
+      <a href="pesan.html" class="hidden sm:inline-flex items-center gap-2 bg-accent-500 hover:bg-accent-600 text-navy-900 font-extrabold px-5 py-2.5 rounded-full shadow-soft transition"><i class="fa-solid fa-cart-shopping"></i> Pesan Sekarang</a>
+      <button id="btnMenu" class="lg:hidden w-11 h-11 grid place-items-center rounded-xl border border-slate-200 text-navy-900" aria-label="Buka menu"><i class="fa-solid fa-bars text-xl"></i></button>
+    </div>
+  </nav>
+  <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-100 bg-white px-4 py-3">
+    <div class="grid gap-1 font-semibold text-navy-900">
+      <a href="index.html" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-slate-100">Beranda</a>
+      <a href="katalog.html" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-slate-100">Jenis Stempel</a>
+      <a href="cara-pesan.html" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-slate-100">Cara Pesan</a>
+      <a href="galeri.html" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-slate-100">Galeri/Portofolio</a>
+      <a href="kontak.html" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-slate-100">Kontak</a>
+      <a href="pesan.html" class="mobile-link mt-1 text-center bg-accent-500 text-navy-900 font-extrabold px-5 py-3 rounded-xl">Pesan Sekarang</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section id="beranda" class="hero-bg text-white overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 pt-12 pb-14 lg:pt-20 lg:pb-24 grid lg:grid-cols-2 gap-10 items-center">
+    <div>
+      <span class="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 text-sm font-semibold"><i class="fa-solid fa-circle-check text-green-400"></i> 12.400+ stempel terkirim • Rating 4.9/5</span>
+      <h1 class="mt-5 text-4xl sm:text-5xl xl:text-[3.6rem] font-extrabold leading-[1.05]">Cetak Stempel Custom Kilat, <span class="text-accent-400">Sehari Jadi!</span></h1>
+      <p class="mt-4 text-slate-200 text-base sm:text-lg leading-relaxed">Desain suka-suka: nama, logo, tanda tangan, tanggal & legalitas. Hasil tajam, tinta awet, <strong class="text-white">gratis cek desain + garansi 30 hari.</strong> Cocok untuk UMKM, kantor, notaris, sekolah & apotek.</p>
+      <div class="mt-7 flex flex-col sm:flex-row gap-3">
+        <a href="#jenis" class="inline-flex justify-center items-center gap-2 bg-accent-500 hover:bg-accent-400 text-navy-900 font-extrabold px-7 py-3.5 rounded-2xl shadow-soft transition"><i class="fa-solid fa-layer-group"></i> Lihat Katalog</a>
+        <a id="heroWA" href="#" target="_blank" class="inline-flex justify-center items-center gap-2 bg-[#25D366] hover:brightness-95 text-white font-extrabold px-7 py-3.5 rounded-2xl shadow-soft transition"><i class="fa-brands fa-whatsapp text-xl"></i> Chat WhatsApp</a>
+      </div>
+      <div class="mt-8 grid grid-cols-3 gap-3 max-w-md">
+        <div class="bg-white/10 border border-white/15 rounded-2xl p-3 text-center"><p class="font-extrabold text-xl">1 Hari</p><p class="text-xs text-slate-300">Pengerjaan kilat</p></div>
+        <div class="bg-white/10 border border-white/15 rounded-2xl p-3 text-center"><p class="font-extrabold text-xl">Gratis</p><p class="text-xs text-slate-300">Desain & revisi 1x</p></div>
+        <div class="bg-white/10 border border-white/15 rounded-2xl p-3 text-center"><p class="font-extrabold text-xl">Se-RI</p><p class="text-xs text-slate-300">Kirim JNE/J&T/Gosend</p></div>
+      </div>
+    </div>
+    <div class="relative">
+      <div class="bg-white rounded-[1.8rem] p-5 sm:p-7 shadow-soft text-slate-800">
+        <div class="flex items-center justify-between">
+          <p class="font-extrabold text-navy-900"><i class="fa-solid fa-wand-magic-sparkles text-accent-500 mr-2"></i>Contoh Hasil Cetakan</p>
+          <span class="text-xs font-bold bg-green-100 text-green-700 px-3 py-1 rounded-full">READY STOCK</span>
+        </div>
+        <!-- Ilustrasi produk -->
+        <div class="mt-4 grid grid-cols-3 gap-3">
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 text-center">
+            <div class="mx-auto w-20 h-20 rounded-full border-4 border-royal-600 grid place-items-center text-[9px] font-extrabold text-royal-700 leading-tight">TOKO BERKAH<br>JAYA<br>★ JAKARTA ★</div>
+            <p class="mt-2 text-xs font-bold">Flash Bulat</p><p class="text-[11px] text-slate-500">Rp 65rb</p>
+          </div>
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 text-center">
+            <div class="mx-auto w-full h-20 rounded-lg border-4 border-red-600 grid place-items-center text-[9px] font-extrabold text-red-700 leading-tight px-1">PT MAJU BERSAMA<br>LUNAS 12-02-2026</div>
+            <p class="mt-2 text-xs font-bold">Tanggal Otomatis</p><p class="text-[11px] text-slate-500">Rp 125rb</p>
+          </div>
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3 text-center">
+            <div class="mx-auto w-16 h-24 rounded-lg bg-gradient-to-b from-slate-800 to-slate-900 grid place-items-center text-white"><i class="fa-solid fa-stamp text-2xl"></i></div>
+            <p class="mt-2 text-xs font-bold">Trodat 4913</p><p class="text-[11px] text-slate-500">Rp 95rb</p>
+          </div>
+        </div>
+        <div class="mt-4 rounded-2xl bg-navy-900 text-white p-4 flex items-center gap-3">
+          <img src="https://i.pravatar.cc/80?img=32" alt="kurir" class="w-12 h-12 rounded-full border-2 border-accent-400">
+          <div class="text-sm"><p class="font-bold">Order jam 09.00, jam 16.00 dikirim! 🚀</p><p class="text-slate-300 text-xs">Ribuan UMKM sudah buktikan. Giliran Anda.</p></div>
+        </div>
+        <a href="#pesan" class="mt-4 w-full inline-flex justify-center items-center gap-2 bg-navy-800 hover:bg-navy-700 text-white font-bold px-6 py-3.5 rounded-2xl transition">Buat Simulasi Desain Saya <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="absolute -top-4 -right-2 sm:right-6 bg-accent-400 text-navy-900 font-extrabold text-sm px-4 py-2 rounded-full rotate-6 shadow">GARANSI 30 HARI ✓</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KEUNGGULAN ===== -->
+<section class="max-w-7xl mx-auto px-4 -mt-2 py-10">
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="bg-white rounded-2xl shadow-card border border-slate-100 p-5"><i class="fa-solid fa-gauge-high text-2xl text-royal-600"></i><h3 class="mt-2 font-extrabold text-navy-900">Sehari Jadi</h3><p class="text-sm text-slate-600">Masuk pagi, sore dikirim. Ada opsi Same Day & Kilat.</p></div>
+    <div class="bg-white rounded-2xl shadow-card border border-slate-100 p-5"><i class="fa-solid fa-pen-nib text-2xl text-royal-600"></i><h3 class="mt-2 font-extrabold text-navy-900">Gratis Desain</h3><p class="text-sm text-slate-600">Tim desainer bantu rapikan teks & logo, revisi 1x gratis.</p></div>
+    <div class="bg-white rounded-2xl shadow-card border border-slate-100 p-5"><i class="fa-solid fa-droplet text-2xl text-royal-600"></i><h3 class="mt-2 font-extrabold text-navy-900">Tinta Premium</h3><p class="text-sm text-slate-600">Tajam, cepat kering, tahan air. Isi ulang mudah.</p></div>
+    <div class="bg-white rounded-2xl shadow-card border border-slate-100 p-5"><i class="fa-solid fa-shield-halved text-2xl text-royal-600"></i><h3 class="mt-2 font-extrabold text-navy-900">Garansi Cetakan</h3><p class="text-sm text-slate-600">Belum mirip desain? Cetak ulang atau refund, 30 hari.</p></div>
+  </div>
+</section>
+
+<!-- ===== KATALOG ===== -->
+<section id="jenis" class="max-w-7xl mx-auto px-4 py-10">
+  <div class="text-center max-w-2xl mx-auto">
+    <span class="text-xs font-extrabold tracking-widest uppercase bg-royal-600/10 text-royal-600 px-4 py-1.5 rounded-full">Katalog Jenis Stempel</span>
+    <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-navy-900">Pilih yang Paling Cocok untuk Kebutuhanmu</h2>
+    <p class="mt-2 text-slate-600">Semua harga sudah termasuk setting desain standar. Klik <strong>Pesan</strong> untuk langsung isi form otomatis.</p>
+  </div>
+  <div id="productGrid" class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5"><!-- di-render via JS --></div>
+  <p class="mt-4 text-center text-sm text-slate-500">Butuh ukuran jumbo / stempel lunas bertingkat / emboss notaris? <a href="#pesan" class="font-bold text-royal-600 underline">Tanya via form custom →</a></p>
+</section>
+
+<!-- ===== SIMULASI / FORM PEMESANAN ===== -->
+<section id="pesan" class="bg-gradient-to-b from-white to-slate-100 border-y border-slate-200/70">
+  <div class="max-w-7xl mx-auto px-4 py-12 grid lg:grid-cols-[1.15fr_.85fr] gap-8">
+    <div class="bg-white rounded-3xl shadow-soft border border-slate-100 p-6 sm:p-8">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900"><i class="fa-solid fa-sliders text-accent-500 mr-2"></i>Simulasi & Form Pemesanan Custom</h2>
+      <p class="text-slate-600 text-sm sm:text-base mt-1">Isi detail di bawah — harga otomatis terhitung. Lalu kirim ke WhatsApp admin dalam 1 klik.</p>
+
+      <div class="mt-6 grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="font-bold text-sm text-navy-900">1. Jenis Stempel *</label>
+          <select id="fJenis" class="mt-1.5 w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-royal-500 outline-none">
+            <option value="flash">Stempel Flash / Otomatis — mulai Rp 65.000</option>
+            <option value="trodat">Stempel Trodat / Shiny — mulai Rp 95.000</option>
+            <option value="kayu">Stempel Kayu / Runaflek — mulai Rp 25.000</option>
+            <option value="tanggal">Stempel Tanggal / Lunas / Legalitas — mulai Rp 125.000</option>
+            <option value="emboss">Stempel Emboss (Timbul) — mulai Rp 155.000</option>
+          </select>
+        </div>
+        <div>
+          <label class="font-bold text-sm text-navy-900">2. Bentuk Cetakan *</label>
+          <div class="mt-1.5 grid grid-cols-3 gap-2" id="shapeGroup">
+            <label class="cursor-pointer"><input type="radio" name="shape" value="bulat" class="peer hidden" checked><span class="block text-center text-sm font-bold border-2 border-slate-200 rounded-xl px-2 py-3 peer-checked:border-royal-600 peer-checked:bg-royal-600/5 peer-checked:text-royal-700">⭕<br>Bulat</span></label>
+            <label class="cursor-pointer"><input type="radio" name="shape" value="persegi" class="peer hidden"><span class="block text-center text-sm font-bold border-2 border-slate-200 rounded-xl px-2 py-3 peer-checked:border-royal-600 peer-checked:bg-royal-600/5 peer-checked:text-royal-700">▭<br>Persegi</span></label>
+            <label class="cursor-pointer"><input type="radio" name="shape" value="oval" class="peer hidden"><span class="block text-center text-sm font-bold border-2 border-slate-200 rounded-xl px-2 py-3 peer-checked:border-royal-600 peer-checked:bg-royal-600/5 peer-checked:text-royal-700">⬯<br>Oval</span></label>
+          </div>
+        </div>
+        <div>
+          <label class="font-bold text-sm text-navy-900">3. Ukuran Cetakan *</label>
+          <select id="fUkuran" class="mt-1.5 w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-royal-500 outline-none">
+            <option value="S">Kecil (S) — cth: Bulat Ø32 / 30×50 mm — +Rp 0</option>
+            <option value="M">Sedang (M) — cth: Bulat Ø40 / 35×60 mm — +Rp 15.000</option>
+            <option value="L">Besar (L) — cth: Bulat Ø42+ / 40×70 mm — +Rp 30.000</option>
+          </select>
+        </div>
+        <div>
+          <label class="font-bold text-sm text-navy-900">4. Warna Tinta *</label>
+          <div class="mt-1.5 flex flex-wrap gap-2" id="colorGroup">
+            <label class="cursor-pointer"><input type="radio" name="ink" value="Hitam" data-hex="#111827" class="peer hidden" checked><span class="inline-flex items-center gap-2 text-sm font-bold border-2 border-slate-200 rounded-full pl-2 pr-4 py-1.5 peer-checked:border-navy-800"><span class="w-6 h-6 rounded-full bg-neutral-900 inline-block"></span>Hitam</span></label>
+            <label class="cursor-pointer"><input type="radio" name="ink" value="Biru" data-hex="#1D4ED8" class="peer hidden"><span class="inline-flex items-center gap-2 text-sm font-bold border-2 border-slate-200 rounded-full pl-2 pr-4 py-1.5 peer-checked:border-royal-600"><span class="w-6 h-6 rounded-full bg-blue-700 inline-block"></span>Biru</span></label>
+            <label class="cursor-pointer"><input type="radio" name="ink" value="Merah" data-hex="#DC2626" class="peer hidden"><span class="inline-flex items-center gap-2 text-sm font-bold border-2 border-slate-200 rounded-full pl-2 pr-4 py-1.5 peer-checked:border-red-600"><span class="w-6 h-6 rounded-full bg-red-600 inline-block"></span>Merah</span></label>
+            <label class="cursor-pointer"><input type="radio" name="ink" value="Ungu" data-hex="#7C3AED" class="peer hidden"><span class="inline-flex items-center gap-2 text-sm font-bold border-2 border-slate-200 rounded-full pl-2 pr-4 py-1.5 peer-checked:border-violet-600"><span class="w-6 h-6 rounded-full bg-violet-600 inline-block"></span>Ungu</span></label>
+            <label class="cursor-pointer"><input type="radio" name="ink" value="Hijau" data-hex="#059669" class="peer hidden"><span class="inline-flex items-center gap-2 text-sm font-bold border-2 border-slate-200 rounded-full pl-2 pr-4 py-1.5 peer-checked:border-emerald-600"><span class="w-6 h-6 rounded-full bg-emerald-600 inline-block"></span>Hijau</span></label>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <label class="font-bold text-sm text-navy-900">5. Teks yang Ingin Dicetak * <span class="font-normal text-slate-500">(pisahkan baris dengan Enter)</span></label>
+        <textarea id="fTeks" rows="4" placeholder="Contoh:&#10;TOKO BERKAH JAYA&#10;Jl. Merdeka No. 88, Jakarta&#10;HP 0812-xxxx-xxxx" class="mt-1.5 w-full rounded-xl border-slate-300 border px-4 py-3 focus:ring-2 focus:ring-royal-500 outline-none">TOKO BERKAH JAYA&#10;Jl. Merdeka No. 88, Jakarta&#10;HP 0812-0000-1111</textarea>
+      </div>
+
+      <div class="mt-4 grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="font-bold text-sm text-navy-900">6. Unggah Desain / Logo <span class="font-normal text-slate-500">(JPG, PNG, PDF • maks 5 MB)</span></label>
+          <label class="mt-1.5 flex items-center justify-center gap-2 border-2 border-dashed border-slate-300 rounded-xl px-4 py-5 cursor-pointer hover:border-royal-500 hover:bg-royal-600/5 transition text-sm font-semibold text-slate-600">
+            <i class="fa-solid fa-cloud-arrow-up text-xl text-royal-600"></i><span id="fileLabel">Klik untuk pilih file…</span>
+            <input id="fFile" type="file" accept=".jpg,.jpeg,.png,.pdf" class="hidden">
+          </label>
+          <p id="fileInfo" class="text-xs text-slate-500 mt-1.5">Belum ada file. Boleh dikosongkan jika hanya teks.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="font-bold text-sm text-navy-900">Jumlah (pcs)</label>
+            <input id="fQty" type="number" min="1" max="500" value="1" class="mt-1.5 w-full rounded-xl border-slate-300 border px-4 py-3 outline-none focus:ring-2 focus:ring-royal-500">
+          </div>
+          <div>
+            <label class="font-bold text-sm text-navy-900">Kecepatan</label>
+            <select id="fSpeed" class="mt-1.5 w-full rounded-xl border-slate-300 border px-4 py-3 outline-none focus:ring-2 focus:ring-royal-500">
+              <option value="0">Reguler 2–3 hari (+Rp 0)</option>
+              <option value="25000">Kilat 1 hari (+Rp 25.000)</option>
+              <option value="40000">Same Day (+Rp 40.000)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 grid sm:grid-cols-2 gap-4">
+        <div><label class="font-bold text-sm text-navy-900">Nama Pemesan *</label><input id="fNama" type="text" placeholder="cth: Budi Santoso" class="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-royal-500"></div>
+        <div><label class="font-bold text-sm text-navy-900">No. HP / WA Aktif *</label><input id="fHP" type="tel" placeholder="cth: 0812xxxxxxx" class="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-royal-500"></div>
+      </div>
+      <div class="mt-4"><label class="font-bold text-sm text-navy-900">Catatan Tambahan</label><input id="fNote" type="text" placeholder="cth: tolong rapikan logo, kirim ke Bandung" class="mt-1.5 w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:ring-2 focus:ring-royal-500"></div>
+    </div>
+
+    <!-- Ringkasan -->
+    <div class="lg:sticky lg:top-24 h-fit bg-navy-900 text-white rounded-3xl shadow-soft p-6 sm:p-7">
+      <h3 class="font-extrabold text-lg"><i class="fa-solid fa-receipt text-accent-400 mr-2"></i>Ringkasan Pesanan</h3>
+      <div class="mt-4 bg-white rounded-2xl p-5 text-slate-800">
+        <p class="text-xs font-bold uppercase tracking-widest text-slate-500">Live Preview Cetakan</p>
+        <div class="mt-2 min-h-[150px] grid place-items-center bg-slate-50 border border-dashed border-slate-300 rounded-xl p-4">
+          <div id="previewBox" class="stamp-preview grid place-items-center text-center font-extrabold leading-snug border-4 rounded-full px-6 py-6" style="border-color:#111827;color:#111827;min-width:170px;min-height:170px;max-width:100%">TOKO BERKAH JAYA</div>
+        </div>
+        <p class="mt-2 text-[11px] text-slate-500 text-center">Preview sederhana — desain final dirapikan desainer sebelum ACC.</p>
+      </div>
+      <dl class="mt-4 space-y-2 text-sm tick">
+        <div class="flex justify-between gap-3"><dt class="text-slate-300">Jenis</dt><dd id="sumJenis" class="font-bold text-right">Flash / Otomatis</dd></div>
+        <div class="flex justify-between gap-3"><dt class="text-slate-300">Bentuk & Ukuran</dt><dd id="sumUkuran" class="font-bold text-right">Bulat • S</dd></div>
+        <div class="flex justify-between gap-3"><dt class="text-slate-300">Tinta</dt><dd id="sumTinta" class="font-bold text-right">Hitam</dd></div>
+        <div class="flex justify-between gap-3"><dt class="text-slate-300">Harga satuan</dt><dd id="sumSatuan" class="font-bold text-right">Rp 65.000</dd></div>
+        <div class="flex justify-between gap-3"><dt class="text-slate-300">Jumlah & layanan</dt><dd id="sumQty" class="font-bold text-right">1 pcs • Reguler</dd></div>
+        <div class="border-t border-white/15 pt-3 flex justify-between items-end"><dt class="font-bold">Estimasi Total</dt><dd id="sumTotal" class="font-extrabold text-2xl text-accent-400">Rp 65.000</dd></div>
+        <p class="text-[11px] text-slate-400">*Belum termasuk ongkir. Harga final dikonfirmasi admin setelah cek desain.</p>
+      </dl>
+      <button id="btnWA" class="mt-5 w-full inline-flex justify-center items-center gap-2 bg-[#25D366] hover:brightness-95 font-extrabold px-6 py-4 rounded-2xl transition text-lg"><i class="fa-brands fa-whatsapp text-2xl"></i> Kirim Pesanan ke WhatsApp</button>
+      <button id="btnCopy" class="mt-2 w-full inline-flex justify-center items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 font-bold px-6 py-3 rounded-2xl transition text-sm"><i class="fa-solid fa-copy"></i> Salin Ringkasan Pesanan</button>
+      <p class="mt-3 text-xs text-slate-300 text-center"><i class="fa-solid fa-lock mr-1"></i> Data hanya dikirim ke WA admin, tidak disimpan di server.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CARA PESAN ===== -->
+<section id="cara" class="max-w-7xl mx-auto px-4 py-14">
+  <div class="text-center max-w-2xl mx-auto">
+    <span class="text-xs font-extrabold tracking-widest uppercase bg-accent-500/15 text-accent-600 px-4 py-1.5 rounded-full">Cara Pemesanan</span>
+    <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-navy-900">4 Langkah Mudah, Beres!</h2>
+  </div>
+  <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="relative bg-white rounded-2xl border border-slate-100 shadow-card p-6"><span class="absolute -top-3 left-6 bg-navy-900 text-white text-xs font-extrabold px-3 py-1 rounded-full">LANGKAH 1</span><i class="fa-solid fa-list-check text-3xl text-royal-600"></i><h3 class="mt-3 font-extrabold text-navy-900">Pilih Jenis</h3><p class="text-sm text-slate-600 mt-1">Pilih jenis, bentuk & ukuran di katalog / form simulasi di atas.</p></div>
+    <div class="relative bg-white rounded-2xl border border-slate-100 shadow-card p-6"><span class="absolute -top-3 left-6 bg-navy-900 text-white text-xs font-extrabold px-3 py-1 rounded-full">LANGKAH 2</span><i class="fa-solid fa-paper-plane text-3xl text-royal-600"></i><h3 class="mt-3 font-extrabold text-navy-900">Kirim Desain / Teks</h3><p class="text-sm text-slate-600 mt-1">Ketik teks + unggah logo. Klik kirim ke WhatsApp admin.</p></div>
+    <div class="relative bg-white rounded-2xl border border-slate-100 shadow-card p-6"><span class="absolute -top-3 left-6 bg-navy-900 text-white text-xs font-extrabold px-3 py-1 rounded-full">LANGKAH 3</span><i class="fa-solid fa-circle-check text-3xl text-royal-600"></i><h3 class="mt-3 font-extrabold text-navy-900">ACC Desain</h3><p class="text-sm text-slate-600 mt-1">Admin kirim preview digital. Revisi 1x gratis, balas “ACC” jika oke.</p></div>
+    <div class="relative bg-white rounded-2xl border border-slate-100 shadow-card p-6"><span class="absolute -top-3 left-6 bg-accent-500 text-navy-900 text-xs font-extrabold px-3 py-1 rounded-full">LANGKAH 4</span><i class="fa-solid fa-truck-fast text-3xl text-accent-600"></i><h3 class="mt-3 font-extrabold text-navy-900">Cetak & Kirim</h3><p class="text-sm text-slate-600 mt-1">Kami cetak, QC, lalu kirim dengan packing aman + resi.</p></div>
+  </div>
+</section>
+
+<!-- ===== GALERI ===== -->
+<section id="galeri" class="bg-navy-900 text-white">
+  <div class="max-w-7xl mx-auto px-4 py-14">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div><span class="text-xs font-extrabold tracking-widest uppercase bg-white/10 px-4 py-1.5 rounded-full">Galeri / Portofolio</span>
+      <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold">Hasil Kerja Kami yang Bikin Pelanggan Balik Lagi</h2></div>
+      <a href="#pesan" class="shrink-0 inline-flex items-center gap-2 bg-accent-500 text-navy-900 font-extrabold px-6 py-3 rounded-2xl">Saya Mau Seperti Ini <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+    <div class="mt-7 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
+      <div class="bg-white text-slate-800 rounded-2xl p-4 text-center"><div class="h-28 grid place-items-center bg-slate-50 border rounded-xl font-extrabold text-royal-700 text-xs border-royal-600 border-4 rounded-full w-28 h-28 mx-auto">LUNAS<br>NOTARIS<br>SURABAYA</div><p class="mt-2 text-xs font-bold">Legalitas Notaris</p></div>
+      <div class="bg-white text-slate-800 rounded-2xl p-4 text-center"><div class="h-28 grid place-items-center bg-slate-50 border-4 border-red-600 rounded-xl font-extrabold text-red-700 text-xs">APOTEK SEHAT<br>✓ RESEP DOKTER</div><p class="mt-2 text-xs font-bold">Apotek / Klinik</p></div>
+      <div class="bg-white text-slate-800 rounded-2xl p-4 text-center"><div class="h-28 grid place-items-center bg-amber-50 border-4 border-amber-700 rounded-full w-28 h-28 mx-auto font-extrabold text-amber-800 text-xs">KOPI SENJA<br>★ EST. 2021 ★</div><p class="mt-2 text-xs font-bold">Logo UMKM</p></div>
+      <div class="bg-white text-slate-800 rounded-2xl p-4 text-center"><div class="h-28 grid place-items-center bg-slate-50 border-4 border-emerald-600 rounded-xl font-extrabold text-emerald-700 text-xs">SDN 01 PAGI<br>PERPUSTAKAAN</div><p class="mt-2 text-xs font-bold">Sekolah</p></div>
+      <div class="bg-white text-slate-800 rounded-2xl p-4 text-center"><div class="h-28 grid place-items-center bg-slate-900 rounded-xl text-amber-200 font-serif font-bold text-sm tracking-widest border border-amber-300">EMBOSS • PT AAA •</div><p class="mt-2 text-xs font-bold">Emboss Timbul</p></div>
+      <div class="bg-white text-slate-800 rounded-2xl p-4 text-center"><div class="h-28 grid place-items-center bg-slate-50 border-4 border-blue-700 rounded-[50%] font-extrabold text-blue-700 text-xs px-2">EXPEDISI<br>CEK FISIK</div><p class="mt-2 text-xs font-bold">Ekspedisi / Gudang</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONI & FAQ ===== -->
+<section class="max-w-7xl mx-auto px-4 py-14 grid lg:grid-cols-2 gap-10">
+  <div>
+    <span class="text-xs font-extrabold tracking-widest uppercase bg-royal-600/10 text-royal-600 px-4 py-1.5 rounded-full">Testimoni Pelanggan</span>
+    <h2 class="mt-3 text-3xl font-extrabold text-navy-900">Kata Mereka Tentang StempelKilat</h2>
+    <div class="mt-5 grid gap-4">
+      <figure class="bg-white rounded-2xl border border-slate-100 shadow-card p-5"><div class="text-amber-400">★★★★★</div><blockquote class="mt-1 text-slate-700 text-[15px]">“Pesan jam 10 pagi stempel flash untuk toko, jam 4 sore sudah dikirim. Hasilnya tajam banget, logo kecil tetap jelas. Recommended!”</blockquote><figcaption class="mt-3 flex items-center gap-3"><img src="https://i.pravatar.cc/80?img=12" class="w-10 h-10 rounded-full" alt="Rina"><div><p class="font-bold text-sm">Rina Marlina</p><p class="text-xs text-slate-500">Owner Kopi Senja, Bandung</p></div></figcaption></figure>
+      <figure class="bg-white rounded-2xl border border-slate-100 shadow-card p-5"><div class="text-amber-400">★★★★★</div><blockquote class="mt-1 text-slate-700 text-[15px]">“Stempel tanggal untuk kantor notaris presisi dan awet. Admin fast respon, dikasih preview dulu sebelum cetak. Puas!”</blockquote><figcaption class="mt-3 flex items-center gap-3"><img src="https://i.pravatar.cc/80?img=13" class="w-10 h-10 rounded-full" alt="Hendra"><div><p class="font-bold text-sm">Hendra Gunawan, S.H.</p><p class="text-xs text-slate-500">Notaris, Surabaya</p></div></figcaption></figure>
+      <figure class="bg-white rounded-2xl border border-slate-100 shadow-card p-5"><div class="text-amber-400">★★★★★</div><blockquote class="mt-1 text-slate-700 text-[15px]">“Sudah 3x order stempel kayu + isi ulang tinta. Murah, rapi, packing aman sampai Makassar. Langganan tetap.”</blockquote><figcaption class="mt-3 flex items-center gap-3"><img src="https://i.pravatar.cc/80?img=47" class="w-10 h-10 rounded-full" alt="Andi"><div><p class="font-bold text-sm">Andi Pratama</p><p class="text-xs text-slate-500">Apotek Sehat, Makassar</p></div></figcaption></figure>
+    </div>
+  </div>
+  <div>
+    <span class="text-xs font-extrabold tracking-widest uppercase bg-accent-500/15 text-accent-600 px-4 py-1.5 rounded-full">FAQ</span>
+    <h2 class="mt-3 text-3xl font-extrabold text-navy-900">Pertanyaan yang Sering Ditanyakan</h2>
+    <div class="mt-5 space-y-3" id="faqList">
+      <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden"><button class="faq-q w-full flex justify-between items-center gap-3 px-5 py-4 font-bold text-left text-navy-900">Berapa lama pengerjaannya?<i class="faq-chevron fa-solid fa-chevron-down text-slate-400"></i></button><div class="faq-answer px-5"><p class="pb-4 text-sm text-slate-600">Reguler 2–3 hari kerja. Kilat 1 hari (+Rp 25.000) dan Same Day (+Rp 40.000) untuk order sebelum 14.00 WIB area Jabodetabek. Di luar itu menyesuaikan antrean, admin selalu info estimasi di awal.</p></div></div>
+      <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden"><button class="faq-q w-full flex justify-between items-center gap-3 px-5 py-4 font-bold text-left text-navy-900">Apakah bisa kirim ke luar kota?<i class="faq-chevron fa-solid fa-chevron-down text-slate-400"></i></button><div class="faq-answer px-5"><p class="pb-4 text-sm text-slate-600">Bisa, kami kirim ke seluruh Indonesia via JNE, J&T, SiCepat, Paxel, dan GoSend/AnterAja untuk instan. Packing bubble wrap + box, gratis asuransi untuk stempel emboss & tanggal.</p></div></div>
+      <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden"><button class="faq-q w-full flex justify-between items-center gap-3 px-5 py-4 font-bold text-left text-navy-900">Bagaimana cara isi ulang tinta?<i class="faq-chevron fa-solid fa-chevron-down text-slate-400"></i></button><div class="faq-answer px-5"><p class="pb-4 text-sm text-slate-600">Untuk flash/trodat: teteskan 3–5 tetes tinta khusus flash di bantalan, diamkan 15 menit. Jangan pakai tinta kayu! Kami jual refill 10ml (Rp 20.000) dan ada video panduannya via WA.</p></div></div>
+      <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden"><button class="faq-q w-full flex justify-between items-center gap-3 px-5 py-4 font-bold text-left text-navy-900">Apakah desain dibantu? File apa yang diterima?<i class="faq-chevron fa-solid fa-chevron-down text-slate-400"></i></button><div class="faq-answer px-5"><p class="pb-4 text-sm text-slate-600">Gratis setting & rapikan desain (revisi 1x). Terima JPG, PNG, PDF — minimal resolusi bagus. Kalau hanya punya foto / sketsa, tim kami tracing ulang.</p></div></div>
+      <div class="faq-item bg-white rounded-2xl border border-slate-200 overflow-hidden"><button class="faq-q w-full flex justify-between items-center gap-3 px-5 py-4 font-bold text-left text-navy-900">Bagaimana pembayaran & garansi?<i class="faq-chevron fa-solid fa-chevron-down text-slate-400"></i></button><div class="faq-answer px-5"><p class="pb-4 text-sm text-slate-600">DP 50% setelah ACC desain, pelunasan sebelum kirim. Bisa transfer bank, QRIS, e-wallet, COD area tertentu. Garansi 30 hari: salah cetak dari kami = cetak ulang / refund.</p></div></div>
+    </div>
+    <div class="mt-4 bg-green-50 border border-green-200 rounded-2xl p-4 text-sm text-green-900"><i class="fa-brands fa-whatsapp mr-1"></i> Masih bingung? <a id="faqWA" href="#" target="_blank" class="font-extrabold underline">Chat admin, dibalas < 5 menit</a> di jam operasional.</div>
+  </div>
+</section>
+
+<!-- ===== KONTAK ===== -->
+<section id="kontak" class="max-w-7xl mx-auto px-4 pb-14">
+  <div class="bg-white rounded-3xl border border-slate-100 shadow-soft p-6 sm:p-10 grid md:grid-cols-2 gap-8">
+    <div>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900">Hubungi / Kunjungi Toko Kami</h2>
+      <ul class="mt-4 space-y-3 text-[15px]">
+        <li><i class="fa-solid fa-location-dot text-royal-600 w-6"></i> Jl. Percetakan No. 88, Rawamangun, Jakarta Timur 13220</li>
+        <li><i class="fa-solid fa-clock text-royal-600 w-6"></i> Senin–Sabtu 08.00–20.00 WIB • Minggu 09.00–15.00</li>
+        <li><i class="fa-solid fa-phone text-royal-600 w-6"></i> 0812-3456-7890 (Telp/WA)</li>
+        <li><i class="fa-solid fa-envelope text-royal-600 w-6"></i> halo@stempelkilat.id</li>
+      </ul>
+      <div class="mt-4 flex gap-2">
+        <a href="#" class="w-11 h-11 grid place-items-center rounded-full bg-navy-900 text-white hover:bg-royal-600"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="w-11 h-11 grid place-items-center rounded-full bg-navy-900 text-white hover:bg-royal-600"><i class="fa-brands fa-tiktok"></i></a>
+        <a href="#" class="w-11 h-11 grid place-items-center rounded-full bg-navy-900 text-white hover:bg-royal-600"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" class="w-11 h-11 grid place-items-center rounded-full bg-navy-900 text-white hover:bg-royal-600"><i class="fa-brands fa-shopee"></i></a>
+      </div>
+    </div>
+    <iframe title="Peta toko" class="w-full h-64 md:h-full min-h-[260px] rounded-2xl border border-slate-200" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=106.871%2C-6.215%2C106.891%2C-6.195&layer=mapnik&marker=-6.205%2C106.881"></iframe>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="bg-navy-900 text-slate-300">
+  <div class="max-w-7xl mx-auto px-4 py-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+    <div><p class="font-extrabold text-white text-lg">Stempel<span class="text-accent-400">Kilat</span></p><p class="mt-2 text-sm">Spesialis stempel custom sehari jadi. Tajam, awet, garansi. Melayani UMKM, kantor, notaris & sekolah se-Indonesia.</p></div>
+    <div><p class="font-bold text-white">Menu</p><ul class="mt-2 space-y-1.5 text-sm"><li><a href="#beranda" class="hover:text-white">Beranda</a></li><li><a href="#jenis" class="hover:text-white">Jenis Stempel</a></li><li><a href="#cara" class="hover:text-white">Cara Pesan</a></li><li><a href="#galeri" class="hover:text-white">Galeri</a></li></ul></div>
+    <div><p class="font-bold text-white">Layanan</p><ul class="mt-2 space-y-1.5 text-sm"><li>Stempel Flash & Trodat</li><li>Stempel Kayu Ekonomis</li><li>Tanggal / Lunas / Legalitas</li><li>Emboss & Refill Tinta</li></ul></div>
+    <div><p class="font-bold text-white">Jam Operasional</p><p class="mt-2 text-sm">Senin–Sabtu: 08.00–20.00<br>Minggu: 09.00–15.00<br><span class="text-accent-400 font-bold">Order kilat maks. 14.00 WIB</span></p></div>
+  </div>
+  <div class="border-t border-white/10"><p class="max-w-7xl mx-auto px-4 py-4 text-xs flex flex-col sm:flex-row justify-between gap-1"><span>© <span id="year"></span> StempelKilat. Seluruh hak cipta dilindungi.</span><span>Dibuat dengan ♥ di Jakarta, Indonesia</span></p></div>
+</footer>
+
+<!-- Floating WA -->
+<a id="floatWA" href="#" target="_blank" aria-label="Chat WhatsApp" class="float-wa fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-[#25D366] text-white grid place-items-center text-3xl shadow-soft hover:scale-105 transition"><i class="fa-brands fa-whatsapp"></i></a>
+
+<script>
+/* ============================================================
+   CARA GANTI NOMOR WHATSAPP ADMIN:
+   1. Cari baris "const WA_ADMIN" di bawah ini.
+   2. Ganti dengan nomor WA tujuan format internasional tanpa + / spasi.
+      Contoh nomor 0812-3456-7890  →  "6281234567890"
+      Contoh nomor 0857-xxxx-xxxx  →  "62857xxxxxxxx"
+   3. Simpan file, refresh browser. Semua tombol WA otomatis ikut.
+   ============================================================ */
+const WA_ADMIN = "6281234567890"; // <-- GANTI DI SINI
+
+const PRODUCTS = [
+  { id:'flash', name:'Stempel Flash / Otomatis', tag:'Best Seller', price:65000, desc:'Tanpa bantalan terpisah, hasil tajam full-color, 5.000x cap. Untuk logo, nama & alamat.', icon:'fa-bolt' },
+  { id:'trodat', name:'Stempel Trodat / Shiny', tag:'Paling Awet', price:95000, desc:'Gagang mekanik ergonomis, tinta merata, ganti isi ulang mudah. Favorit kantor & notaris.', icon:'fa-stamp' },
+  { id:'kayu', name:'Stempel Kayu / Runaflek', tag:'Termurah', price:25000, desc:'Konvensional + bantalan. Ekonomis untuk cap lunas, gudang & arsip harian.', icon:'fa-tree' },
+  { id:'tanggal', name:'Stempel Tanggal / Lunas', tag:'Legalitas', price:125000, desc:'Tanggal putar + teks custom (LUNAS, ACC, TERIMA). Wajib untuk finance & legal.', icon:'fa-calendar-check' },
+  { id:'emboss', name:'Stempel Emboss (Timbul)', tag:'Premium', price:155000, desc:'Cap timbul tanpa tinta untuk ijazah, sertifikat & dokumen resmi. Elegan & anti palsu.', icon:'fa-award' },
+  { id:'refill', name:'Isi Ulang Tinta + Aksesoris', tag:'Support', price:20000, desc:'Refill flash 10ml semua warna + bantalan kayu. Ada video tutorial via WA.', icon:'fa-droplet' },
+];
+const BASE_PRICE = { flash:65000, trodat:95000, kayu:25000, tanggal:125000, emboss:155000, refill:20000 };
+const BASE_NAME = { flash:'Stempel Flash / Otomatis', trodat:'Stempel Trodat / Shiny', kayu:'Stempel Kayu / Runaflek', tanggal:'Stempel Tanggal / Lunas / Legalitas', emboss:'Stempel Emboss (Timbul)', refill:'Isi Ulang Tinta + Aksesoris' };
+const SIZE_ADD = { S:0, M:15000, L:30000 };
+const SHAPE_ADD = { bulat:0, persegi:5000, oval:5000 };
+
+const $ = (id) => document.getElementById(id);
+const rupiah = (n) => 'Rp ' + Number(n||0).toLocaleString('id-ID');
+
+function waLink(text){
+  return 'https://wa.me/' + WA_ADMIN + '?text=' + encodeURIComponent(text);
+}
+
+// Render katalog
+function renderProducts(){
+  const grid = $('productGrid');
+  grid.innerHTML = PRODUCTS.map(p => `
+    <article class="bg-white rounded-3xl border border-slate-100 shadow-card overflow-hidden flex flex-col hover:-translate-y-1 hover:shadow-soft transition">
+      <div class="p-6 flex-1">
+        <div class="flex items-center justify-between">
+          <span class="w-12 h-12 rounded-2xl bg-navy-900 text-accent-400 grid place-items-center text-xl"><i class="fa-solid ${p.icon}"></i></span>
+          <span class="text-[11px] font-extrabold uppercase tracking-wide bg-accent-500/15 text-accent-600 px-3 py-1 rounded-full">${p.tag}</span>
+        </div>
+        <h3 class="mt-4 font-extrabold text-lg text-navy-900 leading-snug">${p.name}</h3>
+        <p class="mt-1.5 text-sm text-slate-600 leading-relaxed">${p.desc}</p>
+        <p class="mt-3 text-sm text-slate-500">Harga mulai</p>
+        <p class="font-extrabold text-2xl text-royal-600 tick">${rupiah(p.price)}</p>
+      </div>
+      <div class="p-4 pt-0 grid grid-cols-2 gap-2">
+        <button data-order="${p.id}" class="btn-order inline-flex justify-center items-center gap-2 bg-navy-900 hover:bg-navy-700 text-white font-bold px-4 py-3 rounded-xl text-sm transition"><i class="fa-solid fa-cart-plus"></i> Pesan</button>
+        <button data-ask="${p.name}" class="btn-ask inline-flex justify-center items-center gap-2 border-2 border-slate-200 hover:border-royal-600 hover:text-royal-700 font-bold px-4 py-3 rounded-xl text-sm transition"><i class="fa-brands fa-whatsapp"></i> Tanya</button>
+      </div>
+    </article>`).join('');
+  grid.querySelectorAll('.btn-order').forEach(b => b.addEventListener('click', () => {
+    const id = b.getAttribute('data-order');
+    if (BASE_PRICE[id] !== undefined) $('fJenis').value = id;
+    updateCalc();
+    document.getElementById('pesan').scrollIntoView({behavior:'smooth'});
+  }));
+  grid.querySelectorAll('.btn-ask').forEach(b => b.addEventListener('click', () => {
+    const name = b.getAttribute('data-ask');
+    window.open(waLink(`Halo StempelKilat! Saya mau tanya-tanya dulu tentang *${name}*. Boleh info harga & estimasi pengerjaan? Terima kasih.`), '_blank');
+  }));
+}
+
+function getShape(){ const el = document.querySelector('input[name="shape"]:checked'); return el ? el.value : 'bulat'; }
+function getInk(){ const el = document.querySelector('input[name="ink"]:checked'); return { value: el ? el.value : 'Hitam', hex: el ? el.dataset.hex : '#111827' }; }
+function speedLabel(){ const v = $('fSpeed').value; if(v==='25000') return 'Kilat 1 hari'; if(v==='40000') return 'Same Day'; return 'Reguler'; }
+
+function calc(){
+  const jenis = $('fJenis').value;
+  const shape = getShape();
+  const ukuran = $('fUkuran').value;
+  const qty = Math.max(1, parseInt($('fQty').value||'1',10));
+  const speed = parseInt($('fSpeed').value||'0',10);
+  const satuan = (BASE_PRICE[jenis]||0) + (SHAPE_ADD[shape]||0) + (SIZE_ADD[ukuran]||0);
+  const total = satuan * qty + speed;
+  return { jenis, shape, ukuran, qty, speed, satuan, total };
+}
+
+function updateCalc(){
+  const c = calc();
+  const ink = getInk();
+  $('sumJenis').textContent = BASE_NAME[c.jenis] || c.jenis;
+  const shapeName = c.shape==='bulat'?'Bulat':c.shape==='persegi'?'Persegi Panjang':'Oval';
+  $('sumUkuran').textContent = `${shapeName} • ${c.ukuran}`;
+  $('sumTinta').textContent = ink.value;
+  $('sumSatuan').textContent = rupiah(c.satuan);
+  $('sumQty').textContent = `${c.qty} pcs • ${speedLabel()}`;
+  $('sumTotal').textContent = rupiah(c.total);
+
+  // preview
+  const box = $('previewBox');
+  const teks = ($('fTeks').value||'').split('\n').map(s=>s.trim()).filter(Boolean).slice(0,4);
+  box.innerHTML = teks.length ? teks.map(t=>`<span class="block">${escapeHtml(t)}</span>`).join('') : '<span class="text-slate-400 text-sm">Ketik teks di form…</span>';
+  box.style.borderColor = ink.hex; box.style.color = ink.hex;
+  box.style.borderRadius = c.shape==='bulat' ? '9999px' : c.shape==='oval' ? '50%' : '12px';
+  const base = c.ukuran==='S' ? 150 : c.ukuran==='M' ? 180 : 205;
+  box.style.minWidth = (c.shape==='bulat' ? base : base+40) + 'px';
+  box.style.minHeight = (c.shape==='persegi' ? 110 : base) + 'px';
+  box.style.fontSize = c.ukuran==='S' ? '12px' : c.ukuran==='M' ? '13px' : '14px';
+  if(c.shape==='oval'){ box.style.padding = '2.2rem 2.6rem'; } else { box.style.padding = '1.2rem 1.4rem'; }
+}
+function escapeHtml(s){ return s.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+function buildMessage(){
+  const c = calc(); const ink = getInk();
+  const shapeName = c.shape==='bulat'?'Bulat':c.shape==='persegi'?'Persegi Panjang':'Oval';
+  const fileName = $('fFile').files[0] ? $('fFile').files[0].name : '- (tanpa file / hanya teks)';
+  const lines = [
+    'Halo *StempelKilat*! Saya mau pesan stempel custom:',
+    '--------------------------------',
+    `• Nama: ${$('fNama').value.trim()||'-'}`,
+    `• No. HP: ${$('fHP').value.trim()||'-'}`,
+    `• Jenis: ${BASE_NAME[c.jenis]}`,
+    `• Bentuk: ${shapeName}`,
+    `• Ukuran: ${c.ukuran} ${c.ukuran==='S'?'(Kecil)':c.ukuran==='M'?'(Sedang)':'(Besar)'}`,
+    `• Warna tinta: ${ink.value}`,
+    `• Jumlah: ${c.qty} pcs`,
+    `• Layanan: ${speedLabel()}`,
+    `• Estimasi total (blm ongkir): *${rupiah(c.total)}*`,
+    '--------------------------------',
+    'Teks stempel:',
+    ($('fTeks').value.trim()||'-'),
+    '--------------------------------',
+    `File desain: ${fileName} (saya lampirkan di chat ini ya)`,
+    `Catatan: ${$('fNote').value.trim()||'-'}`,
+    '--------------------------------',
+    'Mohon info ACC desain + total + ongkir. Terima kasih!'
+  ];
+  return lines.join('\n');
+}
+
+// Events
+document.addEventListener('DOMContentLoaded', () => {
+  renderProducts();
+  $('year').textContent = new Date().getFullYear();
+
+  const hello = 'Halo StempelKilat! Saya mau tanya / pesan stempel custom. Boleh dibantu?';
+  ['heroWA','floatWA','faqWA'].forEach(id => { const a=$(id); if(a) a.href = waLink(hello); });
+
+  // navbar shadow + mobile menu
+  const nav = $('navbar');
+  addEventListener('scroll', () => nav.classList.toggle('shadow-soft', scrollY > 8));
+  $('btnMenu').addEventListener('click', () => $('mobileMenu').classList.toggle('hidden'));
+  document.querySelectorAll('.mobile-link').forEach(a => a.addEventListener('click', () => $('mobileMenu').classList.add('hidden')));
+
+  // kalkulator
+  ['fJenis','fUkuran','fQty','fSpeed'].forEach(id => $(id).addEventListener('input', updateCalc));
+  $('fTeks').addEventListener('input', updateCalc);
+  document.querySelectorAll('input[name="shape"], input[name="ink"]').forEach(r => r.addEventListener('change', updateCalc));
+
+  // file
+  $('fFile').addEventListener('change', (e) => {
+    const f = e.target.files[0];
+    if(!f){ $('fileLabel').textContent='Klik untuk pilih file…'; $('fileInfo').textContent='Belum ada file. Boleh dikosongkan jika hanya teks.'; return; }
+    const okType = ['image/jpeg','image/png','application/pdf'].includes(f.type) || /\.(jpe?g|png|pdf)$/i.test(f.name);
+    if(!okType){ alert('Format file harus JPG, PNG, atau PDF.'); e.target.value=''; return; }
+    if(f.size > 5*1024*1024){ alert('Ukuran file maksimal 5 MB.'); e.target.value=''; return; }
+    $('fileLabel').textContent = f.name;
+    $('fileInfo').textContent = `Terpilih: ${f.name} (${(f.size/1024).toFixed(0)} KB). File akan Anda lampirkan manual di chat WA setelah tombol diklik.`;
+  });
+
+  // FAQ
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const open = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('open'));
+      if(!open) item.classList.add('open');
+    });
+  });
+
+  // kirim WA
+  $('btnWA').addEventListener('click', () => {
+    const nama = $('fNama').value.trim(), hp = $('fHP').value.trim(), teks = $('fTeks').value.trim();
+    if(!nama){ alert('Isi Nama Pemesan dulu ya.'); $('fNama').focus(); return; }
+    if(!hp || hp.replace(/\D/g,'').length < 9){ alert('Isi No. HP / WA aktif yang valid ya.'); $('fHP').focus(); return; }
+    if(!teks){ alert('Isi teks stempel dulu ya (atau unggah file desain).'); $('fTeks').focus(); return; }
+    window.open(waLink(buildMessage()), '_blank');
+  });
+  $('btnCopy').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(buildMessage()); alert('Ringkasan pesanan tersalin! Tinggal paste ke WA.'); }
+    catch { alert('Gagal menyalin otomatis. Klik "Kirim Pesanan ke WhatsApp" saja.'); }
+  });
+
+  updateCalc();
+});
+</script>
+<script>window.__CF$cv$params={r:'a626ed51fcbbf92c',t:'MTc5NjAxMTAzNg==',u:'01a22a99921e73dd81a9740daad893fe',ut:'c9x8kIfRj4qm9lkF6wKtOZI_6m5CRIIvHSuBDNzwT94-1796011037-1.2.1.1-fBSQpp5nng2wOTbWIgf9qh1loWILqA54EAXJ.gQCcmLeMZdj_r6rLiQ5dXGamPtgWbQLVSv7490AGPveN9Hv895jDePrSdEMFZWN2Qf3rr0',i:60};(function(){if(!document.body)return;var l=window.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/precursor/main.js?ray=a626ed51fcbbf92c',s=document.createElement('script');s.src=o?new URL(u,o).href:u;document.head.appendChild(s);})();</script></body>
+</html>
